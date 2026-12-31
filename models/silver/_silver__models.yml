@@ -1,0 +1,149 @@
+version: 2
+
+models:
+  - name: silver_order_geography_metrics
+    description: "Sipariş kalemi düzeyinde müşteri-satıcı eyalet ve kargo metrikleri"
+    columns:
+      - name: order_id
+        description: "Sipariş anahtarı (kalem bazında tekrar eder)"
+        data_tests:
+          - not_null
+      - name: order_item_id
+        description: "Sipariş içi kalem sıra numarası"
+        data_tests:
+          - not_null
+      - name: customer_id
+        description: "Müşteri anahtarı"
+        data_tests:
+          - not_null
+      - name: product_id
+        description: "Ürün anahtarı"
+        data_tests:
+          - not_null
+      - name: seller_id
+        description: "Satıcı anahtarı"
+        data_tests:
+          - not_null
+      - name: state_match_type
+        description: "Müşteri ve satıcının aynı eyalette olup olmadığı"
+        data_tests:
+          - not_null
+          - accepted_values:
+              values:
+                - same_state
+                - different_state
+
+  - name: silver_order_geography_summary
+    description: "Sipariş düzeyinde müşteri-satıcı eyalet eşleşmesi ve kargo özeti"
+    columns:
+      - name: order_id
+        description: "Benzersiz sipariş anahtarı"
+        data_tests:
+          - unique
+          - not_null
+      - name: order_status
+        description: "Sipariş durumu"
+        data_tests:
+          - not_null
+      - name: customer_state
+        description: "Müşteri eyaleti"
+        data_tests:
+          - not_null
+      - name: total_price
+        description: "Sipariş toplam ürün tutarı"
+        data_tests:
+          - not_null
+      - name: total_freight
+        description: "Sipariş toplam kargo tutarı"
+        data_tests:
+          - not_null
+      - name: state_match_type
+        description: "Siparişteki kalemlerin eyalet eşleşme tipi"
+        data_tests:
+          - not_null
+          - accepted_values:
+              values:
+                - same_state_only
+                - different_state_only
+                - mixed_state
+
+  - name: silver_order_item_metrics
+    description: "Sipariş düzeyinde kalem sayısı, ürün geliri ve kargo toplamları"
+    columns:
+      - name: order_id
+        description: "Benzersiz sipariş anahtarı"
+        data_tests:
+          - unique
+          - not_null
+      - name: order_date
+        description: "Sipariş oluşturma zamanı"
+        data_tests:
+          - not_null
+      - name: order_item_count
+        description: "Siparişteki toplam kalem sayısı"
+        data_tests:
+          - not_null
+      - name: order_revenue
+        description: "Siparişteki ürün fiyatları toplamı"
+        data_tests:
+          - not_null
+      - name: order_freight
+        description: "Siparişteki kargo ücretleri toplamı"
+        data_tests:
+          - not_null
+      - name: order_total_amount
+        description: "Ürün ve kargo dahil toplam sipariş tutarı"
+        data_tests:
+          - not_null
+
+  - name: silver_order_payment_metrics
+    description: "Sipariş düzeyinde ödeme kaydı sayısı ve toplam ödeme tutarı"
+    columns:
+      - name: order_id
+        description: "Benzersiz sipariş anahtarı"
+        data_tests:
+          - unique
+          - not_null
+      - name: payment_record_count
+        description: "Siparişe ait ödeme satırı sayısı"
+        data_tests:
+          - not_null
+      - name: total_payment_value
+        description: "Sipariş için ödenen toplam tutar"
+        data_tests:
+          - not_null
+
+  - name: silver_order_review_product_metrics
+    description: "Teslim edilmiş siparişler için kalem, ürün kategorisi, gecikme ve yorum puanı metrikleri"
+    columns:
+      - name: order_id
+        description: "Sipariş anahtarı (kalem/yorum bazında tekrar eder)"
+        data_tests:
+          - not_null
+      - name: order_item_id
+        description: "Sipariş içi kalem sıra numarası"
+        data_tests:
+          - not_null
+      - name: product_id
+        description: "Ürün anahtarı"
+        data_tests:
+          - not_null
+      - name: product_category_name
+        description: "Ürün kategorisi"
+        data_tests:
+          - not_null
+      - name: review_score
+        description: "1-5 arası değerlendirme puanı"
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [1, 2, 3, 4, 5]
+              quote: false
+      - name: delivery_status
+        description: "Teslimatın tahmini tarihe göre durumu"
+        data_tests:
+          - not_null
+          - accepted_values:
+              values:
+                - delayed
+                - on_time

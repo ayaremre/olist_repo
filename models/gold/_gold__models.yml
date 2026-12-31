@@ -1,0 +1,170 @@
+version: 2
+
+models:
+  - name: gold_order_revenue_summary
+    description: "Tüm siparişler için gelir, kargo ve ödeme metriklerini birleştiren ana sipariş tablosu"
+    columns:
+      - name: order_id
+        description: "Benzersiz sipariş anahtarı"
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Müşteri anahtarı"
+        data_tests:
+          - not_null
+      - name: order_status
+        description: "Sipariş durumu"
+        data_tests:
+          - not_null
+      - name: order_total_amount
+        description: "Ürün + kargo toplam sipariş tutarı"
+        data_tests:
+          - not_null
+      - name: total_payment_value
+        description: "Toplam ödeme tutarı"
+        data_tests:
+          - not_null
+
+  - name: gold_order_summary_kpis
+    description: "Teslim edilmiş siparişler için genel KPI özeti (tek satır)"
+    columns:
+      - name: total_orders
+        description: "Toplam teslim edilen sipariş sayısı"
+        data_tests:
+          - not_null
+      - name: total_revenue
+        description: "Toplam gelir"
+        data_tests:
+          - not_null
+      - name: aov
+        description: "Ortalama sipariş değeri (AOV)"
+        data_tests:
+          - not_null
+      - name: freight_share_pct
+        description: "Kargo tutarının toplam gelire oranı (%)"
+        data_tests:
+          - not_null
+
+  - name: gold_monthly_order_trend
+    description: "2017-01 sonrası teslim edilmiş siparişlerin aylık sipariş, gelir ve AOV trendi"
+    columns:
+      - name: order_month
+        description: "Sipariş ayı"
+        data_tests:
+          - unique
+          - not_null
+      - name: total_orders
+        description: "Aylık sipariş sayısı"
+        data_tests:
+          - not_null
+      - name: total_revenue
+        description: "Aylık toplam gelir"
+        data_tests:
+          - not_null
+      - name: aov
+        description: "Aylık ortalama sipariş değeri"
+        data_tests:
+          - not_null
+
+  - name: gold_category_review_kpis
+    description: "Ürün kategorisine göre satış, sipariş ve ortalama yorum puanı KPI'ları"
+    columns:
+      - name: product_category
+        description: "İngilizce (çeviri yoksa Portekizce/'unknown') kategori adı"
+        data_tests:
+          - unique
+          - not_null
+      - name: total_orders
+        description: "Kategoriye ait tekil sipariş sayısı"
+        data_tests:
+          - not_null
+      - name: avg_review_score
+        description: "Ortalama değerlendirme puanı"
+        data_tests:
+          - not_null
+      - name: total_sales_value
+        description: "Kargo hariç toplam ürün satış tutarı"
+        data_tests:
+          - not_null
+
+  - name: gold_category_review_kpis_filtered
+    description: "En az 100 siparişe sahip ürün kategorilerinin yorum ve satış KPI'ları"
+    columns:
+      - name: product_category
+        description: "Ürün kategorisi"
+        data_tests:
+          - unique
+          - not_null
+      - name: total_orders
+        description: "Kategoriye ait tekil sipariş sayısı (>= 100)"
+        data_tests:
+          - not_null
+      - name: avg_review_score
+        description: "Ortalama değerlendirme puanı"
+        data_tests:
+          - not_null
+
+  - name: gold_payment_type_analysis
+    description: "Teslim edilmiş siparişlerin ödeme yöntemine göre dağılımı"
+    columns:
+      - name: payment_type
+        description: "Ödeme yöntemi"
+        data_tests:
+          - unique
+          - not_null
+      - name: total_orders
+        description: "Ödeme yöntemi kullanılan tekil sipariş sayısı"
+        data_tests:
+          - not_null
+      - name: total_payment_value
+        description: "Toplam ödeme tutarı"
+        data_tests:
+          - not_null
+
+  - name: gold_state_freight_kpis
+    description: "Müşteri eyaletine göre ortalama fiyat ve kargo KPI'ları"
+    columns:
+      - name: customer_state
+        description: "Müşteri eyaleti"
+        data_tests:
+          - unique
+          - not_null
+      - name: total_orders
+        description: "Eyalete ait teslim edilen sipariş sayısı"
+        data_tests:
+          - not_null
+      - name: avg_freight
+        description: "Ortalama kargo tutarı"
+        data_tests:
+          - not_null
+      - name: avg_freight_to_price_pct
+        description: "Ortalama kargo/ürün fiyatı oranı (%)"
+        data_tests:
+          - not_null
+
+  - name: gold_state_match_freight_comparison
+    description: "Aynı eyalet, farklı eyalet ve karma siparişlerin kargo/fiyat karşılaştırması"
+    columns:
+      - name: state_match_type
+        description: "Siparişin eyalet eşleşme tipi"
+        data_tests:
+          - unique
+          - not_null
+          - accepted_values:
+              values:
+                - same_state_only
+                - different_state_only
+                - mixed_state
+      - name: total_orders
+        description: "Gruptaki toplam teslim edilen sipariş sayısı"
+        data_tests:
+          - not_null
+      - name: avg_freight
+        description: "Ortalama kargo tutarı"
+        data_tests:
+          - not_null
+      - name: avg_freight_to_price_pct
+        description: "Ortalama kargo/ürün fiyatı oranı (%)"
+        data_tests:
+          - not_null
