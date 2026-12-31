@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: olist
+    description: "BigQuery'e aktarılan ham Olist e-ticaret veri seti"
+    database: course16-518412
+    schema: olist
+    tables:
+      - name: olist_orders_dataset
+      - name: olist_order_items_dataset
+      - name: olist_order_payments_dataset
+      - name: olist_order_reviews_dataset
+      - name: olist_products_dataset
+      - name: olist_customers_dataset
+      - name: olist_sellers_dataset
+      - name: olist_geolocation_dataset
+      - name: olist_product_category_name_translation
