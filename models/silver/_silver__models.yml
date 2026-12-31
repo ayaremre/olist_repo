@@ -147,3 +147,29 @@ models:
               values:
                 - delayed
                 - on_time
+
+
+  - name: silver_customer_order_metrics
+    description: "Sipariş düzeyinde gerçek müşteri kimliği (customer_unique_id), konum ve sipariş tutarı metrikleri"
+    columns:
+      - name: order_id
+        description: "Benzersiz sipariş anahtarı"
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Sipariş bazlı müşteri anahtarı"
+        data_tests:
+          - not_null
+      - name: customer_unique_id
+        description: "Gerçek müşteri kimliği"
+        data_tests:
+          - not_null
+      - name: order_status
+        description: "Sipariş durumu"
+        data_tests:
+          - not_null
+      - name: order_total_amount
+        description: "Ürün + kargo toplam sipariş tutarı"
+        data_tests:
+          - not_null
