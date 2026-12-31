@@ -168,3 +168,49 @@ models:
         description: "Ortalama kargo/ürün fiyatı oranı (%)"
         data_tests:
           - not_null
+        
+  - name: gold_customer_clv_summary
+    description: "Teslim edilmiş siparişler üzerinden gerçek müşteri bazında sipariş sayısı, CLV ve müşteri tipi (repeat / one_time)"
+    columns:
+      - name: customer_unique_id
+        description: "Benzersiz gerçek müşteri kimliği"
+        data_tests:
+          - unique
+          - not_null
+      - name: total_orders
+        description: "Müşterinin teslim edilen toplam sipariş sayısı"
+        data_tests:
+          - not_null
+      - name: customer_lifetime_value
+        description: "Müşterinin toplam sipariş tutarı (CLV)"
+        data_tests:
+          - not_null
+      - name: customer_type
+        description: "Tek seferlik veya tekrar eden müşteri segmenti"
+        data_tests:
+          - not_null
+          - accepted_values:
+              values:
+                - repeat
+                - one_time
+
+  - name: gold_delivery_review_kpis
+    description: "Teslimat durumuna göre (on_time / delayed) sipariş, kalem ve ortalama yorum puanı karşılaştırması"
+    columns:
+      - name: delivery_status
+        description: "Teslimatın tahmini tarihe göre durumu"
+        data_tests:
+          - unique
+          - not_null
+          - accepted_values:
+              values:
+                - on_time
+                - delayed
+      - name: total_orders
+        description: "İlgili teslimat durumundaki tekil sipariş sayısı"
+        data_tests:
+          - not_null
+      - name: avg_review_score
+        description: "Ortalama değerlendirme puanı"
+        data_tests:
+          - not_null
